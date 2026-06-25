@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<section class="preset-detail">
+  <div class="preset-detail-media">
+    <% if (preset.preview_image) { %>
+      <img src="/previews/<%= preset.preview_image %>" alt="<%= preset.title %>">
+    <% } else { %>
+      <div class="preset-thumb-placeholder large"></div>
+    <% } %>
+  </div>
+  <div class="preset-detail-info">
+    <p class="eyebrow"><%= preset.category %></p>
+    <h1><%= preset.title %></h1>
+    <p class="preset-seller">by <%= preset.seller_name %></p>
+    <p class="preset-description"><%= preset.description %></p>
+    <p class="preset-meta-mono">FORMAT <%= preset.file_name.split('.').pop().toUpperCase() %></p>
+
+    <div class="purchase-box">
+      <p class="preset-price-big">$<%= (preset.price_cents / 100).toFixed(2) %></p>
+
+      <% if (owned) { %>
+        <% if (user && preset.seller_id === user.id) { %>
+          <p class="owned-note">This is your preset.</p>
+        <% } else { %>
+          <a class="btn" href="/purchases">Go to your library</a>
+        <% } %>
+      <% } else if (user) { %>
+        <form action="/checkout/<%= preset.id %>" method="POST">
+          <button class="btn" type="submit">Buy now</button>
+        </form>
+      <% } else { %>
+        <a class="btn" href="/login?next=/presets/<%= preset.id %>">Log in to buy</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

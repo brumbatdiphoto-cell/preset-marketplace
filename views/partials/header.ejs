@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · Presetly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">Presetly<span class="logo-dot">.</span></a>
+    <nav class="site-nav">
+      <a href="/">Browse</a>
+      <% if (user) { %>
+        <a href="/dashboard">Sell</a>
+        <a href="/purchases">Library</a>
+        <form action="/logout" method="POST" class="inline-form">
+          <button class="link-btn" type="submit">Log out</button>
+        </form>
+        <span class="nav-user">Hi, <%= user.name %></span>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a class="btn btn-small" href="/register">Sell your presets</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>

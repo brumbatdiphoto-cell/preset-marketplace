@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+<section class="dashboard">
+  <h1>Your dashboard</h1>
+
+  <div class="dashboard-grid">
+    <div class="upload-panel">
+      <h2>Upload a new preset</h2>
+      <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+      <form method="POST" action="/presets" enctype="multipart/form-data">
+        <label>Title<input type="text" name="title" required></label>
+        <label>Description<textarea name="description" rows="3"></textarea></label>
+        <label>Category
+          <select name="category">
+            <% categories.forEach(function(c) { %><option value="<%= c %>"><%= c %></option><% }) %>
+          </select>
+        </label>
+        <label>Price (USD)<input type="number" name="price" min="1" step="0.01" required></label>
+        <label>Preview image<input type="file" name="preview" accept="image/*"></label>
+        <label>Preset file (.xmp, .lrtemplate, .dng, .zip)<input type="file" name="presetFile" required></label>
+        <button class="btn" type="submit">Publish preset</button>
+      </form>
+    </div>
+
+    <div class="my-presets">
+      <h2>Your presets (<%= myPresets.length %>)</h2>
+      <% if (myPresets.length === 0) { %>
+        <p class="empty-state">You haven't uploaded anything yet.</p>
+      <% } %>
+      <ul class="my-presets-list">
+        <% myPresets.forEach(function(p) { %>
+          <li>
+            <a href="/presets/<%= p.id %>"><%= p.title %></a>
+            <span class="preset-meta-mono">$<%= (p.price_cents / 100).toFixed(2) %> · <%= p.category %></span>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="purchases">
+  <h1>Your library</h1>
+  <% if (purchases.length === 0) { %>
+    <p class="empty-state">You haven't bought any presets yet. <a href="/">Browse the marketplace.</a></p>
+  <% } %>
+  <ul class="purchases-list">
+    <% purchases.forEach(function(p) { %>
+      <li>
+        <div>
+          <a href="/presets/<%= p.preset_id %>"><%= p.title %></a>
+          <span class="preset-meta-mono">$<%= (p.amount_cents / 100).toFixed(2) %></span>
+        </div>
+        <a class="btn btn-small" href="/download/<%= p.id %>">Download</a>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+<%- include('partials/footer') %>

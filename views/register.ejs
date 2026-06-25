@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<section class="auth-form">
+  <h1>Create your account</h1>
+  <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+  <form method="POST" action="/register">
+    <label>Name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Password<input type="password" name="password" minlength="8" required></label>
+    <button class="btn" type="submit">Create account</button>
+  </form>
+  <p class="form-footnote">Already have an account? <a href="/login">Log in</a></p>
+</section>
+<%- include('partials/footer') %>

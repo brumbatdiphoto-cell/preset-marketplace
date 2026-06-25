@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Lightroom presets, from real editors</p>
+    <h1>Find a look. Buy it. Drop it into your catalog.</h1>
+    <p class="hero-sub">Browse one-click color grades made by working photographers, or upload your own and start selling in minutes.</p>
+  </div>
+  <div class="filmstrip" aria-hidden="true">
+    <div class="sprocket sprocket-top"></div>
+    <div class="filmstrip-frames">
+      <div class="frame frame-gold"><span>Golden Hour</span></div>
+      <div class="frame frame-teal"><span>Moody Teal</span></div>
+      <div class="frame frame-bw"><span>Clean B&amp;W</span></div>
+      <div class="frame frame-film"><span>Film Grain</span></div>
+      <div class="frame frame-bright"><span>Bright &amp; Airy</span></div>
+    </div>
+    <div class="sprocket sprocket-bottom"></div>
+  </div>
+</section>
+
+<section class="filters">
+  <a class="chip <%= !activeCategory ? 'chip-active' : '' %>" href="/">All looks</a>
+  <% categories.forEach(function(c) { %>
+    <a class="chip <%= activeCategory === c ? 'chip-active' : '' %>" href="/?category=<%= encodeURIComponent(c) %>"><%= c %></a>
+  <% }) %>
+</section>
+
+<section class="preset-grid">
+  <% if (presets.length === 0) { %>
+    <p class="empty-state">No presets here yet. <a href="/dashboard">Be the first to upload one.</a></p>
+  <% } %>
+  <% presets.forEach(function(p) { %>
+    <a class="preset-card" href="/presets/<%= p.id %>">
+      <div class="preset-thumb">
+        <% if (p.preview_image) { %>
+          <img src="/previews/<%= p.preview_image %>" alt="<%= p.title %>">
+        <% } else { %>
+          <div class="preset-thumb-placeholder"></div>
+        <% } %>
+        <span class="preset-category"><%= p.category %></span>
+      </div>
+      <div class="preset-meta">
+        <h3><%= p.title %></h3>
+        <p class="preset-seller">by <%= p.seller_name %></p>
+        <p class="preset-price">$<%= (p.price_cents / 100).toFixed(2) %></p>
+      </div>
+    </a>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>
